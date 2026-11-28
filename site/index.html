@@ -57,7 +57,11 @@ button{font:inherit;color:inherit}
 .selecteur select{appearance:none;-webkit-appearance:none;height:44px;padding:0 36px 0 16px;border-radius:999px;border:0;background:var(--gris-fond);font:inherit;font-size:14px;font-weight:500;color:var(--noir);cursor:pointer}
 .selecteur svg{position:absolute;right:14px;top:15px;pointer-events:none}
 .legende{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--gris)}
-.legende span{display:inline-flex;align-items:center;gap:6px}
+.legende button{display:inline-flex;align-items:center;gap:6px;font:inherit;color:inherit;background:none;border:1px solid var(--trait);border-radius:999px;padding:5px 12px;cursor:pointer;white-space:nowrap}
+.legende button:hover{background:var(--gris-fond)}
+.legende button[aria-pressed="true"]{background:var(--noir);border-color:var(--noir);color:var(--blanc)}
+.legende .n{font-weight:600;color:var(--noir)}
+.legende button[aria-pressed="true"] .n{color:var(--blanc)}
 .point{width:8px;height:8px;border-radius:999px;display:inline-block;flex:0 0 auto}
 .bandeau{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 16px;border-radius:16px;background:var(--gris-fond);font-size:14px}
 .bandeau[hidden]{display:none}
@@ -142,7 +146,8 @@ button{font:inherit;color:inherit}
   .badge{right:calc(50% - 32px)}
   .segment{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%}
   .segment button{padding:0 6px}
-  .legende{display:none}
+  .legende{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px;-webkit-overflow-scrolling:touch}
+  .legende button{flex:none}
   .droite{max-width:34%}
   .droite .q-long{display:none}
   .droite .q-court{display:block}
@@ -202,12 +207,12 @@ button{font:inherit;color:inherit}
           </label>
           </div>
         </div>
-        <div class="legende" aria-label="Légende des statuts">
-          <span><i class="point" style="background:#0B0B0C"></i>Nouvelle</span>
-          <span><i class="point" style="background:#C4320A"></i>Urgent (7 jours ou moins)</span>
-          <span><i class="point" style="background:#1F5FD1"></i>En préparation</span>
-          <span><i class="point" style="background:#087A50"></i>Postulée</span>
-          <span><i class="point" style="background:#6B7078"></i>Expirée ou écartée</span>
+        <div class="legende" aria-label="Filtrer par statut">
+          <button type="button" data-etat="nouvelle" aria-pressed="false"><i class="point" style="background:#0B0B0C"></i>Nouvelles<span class="n"></span></button>
+          <button type="button" data-etat="urgent" aria-pressed="false"><i class="point" style="background:#C4320A"></i>Urgent (7 jours ou moins)<span class="n"></span></button>
+          <button type="button" data-etat="preparation" aria-pressed="false"><i class="point" style="background:#1F5FD1"></i>En préparation<span class="n"></span></button>
+          <button type="button" data-etat="postule" aria-pressed="false"><i class="point" style="background:#087A50"></i>Postulées<span class="n"></span></button>
+          <button type="button" data-etat="fini" aria-pressed="false"><i class="point" style="background:#6B7078"></i>Expirées ou écartées<span class="n"></span></button>
         </div>
         <div class="bandeau" id="bandeau" hidden><span id="bandeau-texte"></span><button type="button" id="bandeau-effacer">Tout afficher</button></div>
         <div id="liste"></div>
@@ -224,7 +229,8 @@ button{font:inherit;color:inherit}
 const C={noir:"#0B0B0C",orange:"#C4320A",bleu:"#1F5FD1",vert:"#087A50",gris:"#6B7078"};
 const ACTIFS=["nouvelle","interesse","preparation"];
 const NOM={nouvelle:"Nouvelle",interesse:"Gardée",preparation:"En préparation",postule:"Postulée",ecartee:"Écartée"};
-const MODES={top5:"Offres à examiner avec 5/5 de correspondance, encore ouvertes.",top:"Offres à préparer en priorité : correspondance 4/5 ou plus, encore ouvertes.",relance:"Candidatures à relancer : 14 jours après l'envoi, sans réponse notée.",docs:"Offres qui ont déjà un dossier de candidature."};
+const CAT={"Nouvelle":"nouvelle","Gardée":"nouvelle","Urgent":"urgent","En préparation":"preparation","Postulée":"postule","Expirée":"fini","Écartée":"fini"};
+const MODES={"etat:nouvelle":"Nouvelles offres (et offres gardées), sans urgence.","etat:urgent":"Offres urgentes : date limite dans 7 jours ou moins.","etat:preparation":"Candidatures en préparation.","etat:postule":"Candidatures envoyées.","etat:fini":"Offres expirées ou écartées.",top5:"Offres à examiner avec 5/5 de correspondance, encore ouvertes.",top:"Offres à préparer en priorité : correspondance 4/5 ou plus, encore ouvertes.",relance:"Candidatures à relancer : 14 jours après l'envoi, sans réponse notée.",docs:"Offres qui ont déjà un dossier de candidature."};
 const VIDES=new Set(["of","de","du","des","la","le","les","the","and","et","for","für","di","del","der","und","d","l"]);
 let offres=[],onglet="traiter",mode="",choisie="",depot="";
 const $=s=>document.querySelector(s);
@@ -287,6 +293,7 @@ function visibles(){
     else if(mode==="top"){if(!(ACTIFS.includes(o.statut)&&(+o.pertinence||0)>=4&&ouverte(o)))return false}
     else if(mode==="relance"){if(!relanceDue(o))return false}
     else if(mode==="docs"){if(!docsDe(o).length)return false}
+    else if(mode.startsWith("etat:")){if(CAT[etat(o).mot]!==mode.slice(5))return false}
     else if(onglet==="traiter"&&!ACTIFS.includes(o.statut))return false;
     else if(onglet==="candidatures"&&!["preparation","postule"].includes(o.statut))return false;
     if(reg&&o.region!==reg)return false;
@@ -341,6 +348,8 @@ function rendre(){
   resume();
   document.querySelectorAll(".segment button").forEach(b=>b.setAttribute("aria-pressed",String(!mode&&b.dataset.onglet===onglet)));
   document.querySelectorAll(".action[data-mode]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.mode===mode)));
+  {const nb={};offres.forEach(o=>{const k=CAT[etat(o).mot];nb[k]=(nb[k]||0)+1});
+   document.querySelectorAll(".legende button").forEach(b=>{b.setAttribute("aria-pressed",String(mode==="etat:"+b.dataset.etat));b.querySelector(".n").textContent=nb[b.dataset.etat]||0})}
   $("#bandeau").hidden=!mode;$("#bandeau-texte").textContent=MODES[mode]||"";
   const v=trier(visibles());
   if(!v.length){
@@ -416,6 +425,7 @@ document.querySelectorAll(".segment button").forEach(b=>b.addEventListener("clic
 document.querySelectorAll(".action[data-mode]").forEach(b=>b.addEventListener("click",()=>{mode=mode===b.dataset.mode?"":b.dataset.mode;rendre()}));
 document.querySelector('.action[data-action="chercher"]').addEventListener("click",()=>{const i=$("#f-texte");i.focus();i.scrollIntoView({block:"center",behavior:"smooth"})});
 $("#n-top").addEventListener("click",()=>{mode=mode==="top5"?"":"top5";rendre();$("#liste").scrollIntoView({behavior:"smooth",block:"start"})});
+document.querySelectorAll(".legende button").forEach(b=>b.addEventListener("click",()=>{const m="etat:"+b.dataset.etat;mode=mode===m?"":m;rendre();$(mode?"#bandeau":"#liste").scrollIntoView({behavior:"smooth",block:"start"})}));
 $("#bandeau-effacer").addEventListener("click",()=>{mode="";rendre()});
 ["#f-region","#f-tri"].forEach(s=>$(s).addEventListener("change",rendre));
 $("#f-texte").addEventListener("input",rendre);
