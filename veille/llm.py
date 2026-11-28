@@ -1,4 +1,4 @@
-"""Client Gemini (palier gratuit) avec repli automatique entre modèles.
+"""Client Gemini (palier gratuit) avec repli automatique entre modèles, puis sur Groq.
 
 Chaque appel porte une « tâche » (tri, verification, lettre…). Le faux modèle
 des tests s'en sert pour renvoyer une réponse prévue à l'avance.
@@ -242,9 +242,137 @@ class FauxModele:
         return Reponse(texte, "faux-modele")
 
 
+API_GROQ = "https://api.groq.com/openai/v1"
+
+
+class Groq:
+    """Repli gratuit (API compatible OpenAI) quand Gemini est saturé.
+
+    Pas de recherche web. Les modèles de la config sont essayés dans l'ordre ;
+    si aucun n'existe plus, on prend les plus gros modèles de texte disponibles.
+    """
+
+    def __init__(self, cle: str, modeles: list[str] | None = None, session=None):
+        if not cle:
+            raise LLMError("Clé GROQ_API_KEY absente")
+        self.cle = cle
+        self.modeles = list(modeles or [])
+        self.http = session or requests.Session()
+        self._disponibles: list[str] | None = None
+        self._epuises: set[str] = set()
+        self.recherche_ok = False
+
+    def _entetes(self):
+        return {"Authorization": f"Bearer {self.cle}", "Content-Type": "application/json"}
+
+    def disponibles(self) -> list[str]:
+        if self._disponibles is None:
+            try:
+                r = self.http.get(f"{API_GROQ}/models", headers=self._entetes(), timeout=30)
+                r.raise_for_status()
+                ids = [m["id"] for m in r.json().get("data", []) if m.get("active", True)]
+                exclus = ("whisper", "tts", "guard", "embed", "vision", "playai", "orpheus")
+                self._disponibles = [i for i in ids if not any(x in i.lower() for x in exclus)]
+            except Exception as e:
+                log.warning("Liste des modèles Groq indisponible (%s)", type(e).__name__)
+                self._disponibles = []
+        return self._disponibles
+
+    def candidats(self) -> list[str]:
+        dispo = self.disponibles()
+        if not dispo:
+            liste = self.modeles
+        else:
+            liste = [m for m in self.modeles if m in dispo]
+            if not liste:  # noms de la config périmés : les plus gros modèles d'abord
+                taille = lambda n: max([int(x) for x in re.findall(r"(\d+)b", n.lower())] or [0])
+                liste = sorted(dispo, key=taille, reverse=True)[:3]
+        return [m for m in liste if m not in self._epuises]
+
+    def generer(self, prompt: str, *, tache: str = "", niveau: str = "flash",
+                json_mode: bool = False, recherche: bool = False,
+                systeme: str | None = None) -> Reponse:
+        if recherche:
+            raise RechercheIndisponible("Groq : pas de recherche web")
+        messages = []
+        sys_txt = systeme or ""
+        if json_mode:
+            sys_txt = (sys_txt + "\n\nRéponds uniquement avec du JSON valide.").strip()
+        if sys_txt:
+            messages.append({"role": "system", "content": sys_txt})
+        messages.append({"role": "user", "content": prompt})
+        erreurs = []
+        for modele in self.candidats():
+            corps = {"model": modele, "messages": messages, "temperature": 0.4}
+            if json_mode:
+                corps["response_format"] = {"type": "json_object"}
+            for essai in range(2):
+                try:
+                    r = self.http.post(f"{API_GROQ}/chat/completions", headers=self._entetes(),
+                                       data=json.dumps(corps), timeout=90)
+                except requests.RequestException as e:
+                    erreurs.append(f"groq/{modele}: réseau ({type(e).__name__})")
+                    break
+                if r.status_code == 200:
+                    try:
+                        texte = r.json()["choices"][0]["message"].get("content") or ""
+                    except (ValueError, KeyError, IndexError):
+                        texte = ""
+                    if texte.strip():
+                        log.info("[%s] repli Groq → %s", tache or "appel", modele)
+                        return Reponse(texte, f"groq/{modele}")
+                    erreurs.append(f"groq/{modele}: réponse vide")
+                    break
+                message = _message(r)
+                erreurs.append(f"groq/{modele}: {r.status_code} {message[:120]}")
+                log.warning("[%s] groq/%s refusé (%s %s)", tache or "appel", modele, r.status_code, message[:100])
+                if r.status_code == 400 and json_mode and "json" in message.lower():
+                    corps.pop("response_format", None)  # le modèle refuse le mode JSON strict
+                    continue
+                if r.status_code == 429:
+                    if essai or "per day" in message.lower() or "tokens per day" in message.lower():
+                        self._epuises.add(modele)
+                        break
+                    time.sleep(min(_retry_after(r), 60))
+                    continue
+                if r.status_code >= 500:
+                    time.sleep(5)
+                    continue
+                break
+        raise LLMError("Repli Groq sans réponse : " + ("; ".join(erreurs) or "aucun modèle"))
+
+
+class AvecRepli:
+    """Essaie le modèle principal (Gemini), puis le repli (Groq) s'il échoue."""
+
+    def __init__(self, principal, repli):
+        self.principal = principal
+        self.repli = repli
+
+    def __getattr__(self, nom):  # recherche_ok, disponibles… : ceux de Gemini
+        return getattr(self.principal, nom)
+
+    def generer(self, prompt: str, **kw) -> Reponse:
+        try:
+            return self.principal.generer(prompt, **kw)
+        except RechercheIndisponible:
+            raise
+        except LLMError as e:
+            log.warning("[%s] Gemini indisponible, repli sur Groq (%s)", kw.get("tache") or "appel", str(e)[:150])
+            try:
+                return self.repli.generer(prompt, **kw)
+            except LLMError as e2:
+                raise LLMError(f"{e} | {e2}") from e2
+
+
 def depuis_env(config: dict):
-    """Construit le modèle à partir de l'environnement (secret GEMINI_API_KEY)."""
+    """Construit le modèle à partir de l'environnement (secrets GEMINI_API_KEY, GROQ_API_KEY)."""
     if config.get("provider", "gemini") != "gemini":
         raise LLMError("Seul le fournisseur « gemini » est prévu")
-    return Gemini(os.environ.get("GEMINI_API_KEY", ""), config.get("modeles", {}),
-                  pause=float(config.get("pause_entre_appels", 6)))
+    g = Gemini(os.environ.get("GEMINI_API_KEY", ""), config.get("modeles", {}),
+               pause=float(config.get("pause_entre_appels", 6)))
+    cle_groq = os.environ.get("GROQ_API_KEY", "")
+    if not cle_groq:
+        return g
+    g.attentes_surcharge, g.attente_max = [60], 60  # inutile d'attendre 8 min : le repli prend le relais
+    return AvecRepli(g, Groq(cle_groq, (config.get("repli_groq") or {}).get("modeles", [])))

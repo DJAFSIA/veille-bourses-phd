@@ -120,3 +120,60 @@ def test_surcharge_generale_on_attend_et_on_reessaie(monkeypatch):
     with pytest.raises(LLMError):
         g2.generer("x")
     assert g2._attendu == 0
+
+
+# -- Repli Groq quand Gemini est saturé ------------------------------------------
+from veille.llm import AvecRepli, Groq, depuis_env  # noqa: E402
+
+
+class SessionGroq:
+    def __init__(self, comportements, modeles=("openai/gpt-oss-120b", "llama-3.3-70b-versatile", "whisper-large-v3")):
+        self.comportements, self.modeles, self.appels = comportements, modeles, []
+
+    def get(self, url, **kw):
+        return FausseReponse(json.dumps({"data": [{"id": m, "active": True} for m in self.modeles]}))
+
+    def post(self, url, **kw):
+        corps = json.loads(kw["data"])
+        self.appels.append(corps)
+        statut, d = self.comportements.get(corps["model"], (404, {"error": {"message": "model not found"}}))
+        return FausseReponse(json.dumps(d), statut)
+
+
+def groq_ok(texte):
+    return 200, {"choices": [{"message": {"content": texte}}]}
+
+
+def test_groq_prend_le_relais_si_gemini_sature():
+    sature = (503, {"error": {"message": "high demand"}})
+    g = Gemini("cle", MODELES, pause=0, session=SessionGemini({"gemini-2.5-flash": sature, "gemini-3.8-flash": sature}))
+    g.attentes_surcharge, g.attente_max = [], 0
+    import veille.llm as L
+    L.time.sleep, ancien = (lambda s: None), L.time.sleep
+    try:
+        sq = SessionGroq({"openai/gpt-oss-120b": groq_ok('{"a": 1}')})
+        r = AvecRepli(g, Groq("k", ["openai/gpt-oss-120b"], session=sq)).generer("x", tache="lettre", json_mode=True)
+    finally:
+        L.time.sleep = ancien
+    assert r.modele == "groq/openai/gpt-oss-120b" and r.json() == {"a": 1}
+    assert sq.appels[0]["response_format"] == {"type": "json_object"}
+
+
+def test_groq_noms_perimes_prend_le_plus_gros_modele():
+    sq = SessionGroq({"openai/gpt-oss-120b": groq_ok("ok")})
+    r = Groq("k", ["ancien-modele"], session=sq).generer("x")
+    assert r.texte == "ok" and sq.appels[0]["model"] == "openai/gpt-oss-120b"
+
+
+def test_recherche_jamais_sur_groq():
+    with pytest.raises(RechercheIndisponible):
+        Groq("k", [], session=SessionGroq({})).generer("x", recherche=True)
+
+
+def test_depuis_env_sans_cle_groq(monkeypatch):
+    monkeypatch.setenv("GEMINI_API_KEY", "g")
+    monkeypatch.delenv("GROQ_API_KEY", raising=False)
+    assert isinstance(depuis_env({"modeles": MODELES}), Gemini)
+    monkeypatch.setenv("GROQ_API_KEY", "q")
+    m = depuis_env({"modeles": MODELES})
+    assert isinstance(m, AvecRepli) and m.recherche_ok is True
