@@ -177,3 +177,16 @@ def test_depuis_env_sans_cle_groq(monkeypatch):
     monkeypatch.setenv("GROQ_API_KEY", "q")
     m = depuis_env({"modeles": MODELES})
     assert isinstance(m, AvecRepli) and m.recherche_ok is True
+
+
+def test_recherche_web_via_groq_compound_quand_gemini_ne_cherche_pas():
+    g = Gemini("cle", {**MODELES, "recherche": []}, pause=0, session=SessionGemini({}))
+    rep = (200, {"choices": [{"message": {
+        "content": '{"offres": [{"titre": "PhD IoT", "lien": "https://u.edu/phd"}]}',
+        "executed_tools": [{"search_results": {"results": [{"title": "PhD edge", "url": "https://v.edu/x"}]}}]}}]})
+    sq = SessionGroq({"groq/compound-mini": rep})
+    m = AvecRepli(g, Groq("k", [], session=sq, recherche=["groq/compound-mini"]))
+    r = m.generer("x", tache="recherche", recherche=True)
+    assert r.modele == "groq/groq/compound-mini" and r.json()["offres"][0]["lien"] == "https://u.edu/phd"
+    assert r.sources == [{"uri": "https://v.edu/x", "titre": "PhD edge"}]
+    assert m.recherche_ok is True

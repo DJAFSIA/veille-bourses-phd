@@ -16,8 +16,7 @@ modeles:
   pro: [gemini-3.8-flash, gemini-3.6-flash, gemini-3-flash-preview]
   # Recherche web intégrée (Grounding Google Search) : gratuite seulement sur
   # Gemini 2.5 Flash, qui n'est plus ouvert aux nouveaux comptes (diagnostic du
-  # 22/11/2026). Liste vide = la veille utilise Inria, Varbi, IACR et Jobbnorge.
-  # Pour la réactiver un jour : recherche: [nom-du-modele]
+  # 22/11/2026). Liste vide = la recherche web passe par Groq Compound (repli_groq.recherche).
   recherche: []
 
 # Repli quand tous les modèles Gemini sont saturés : Groq (gratuit, sans recherche web).
@@ -25,6 +24,8 @@ modeles:
 # les plus gros modèles disponibles sur Groq sont utilisés automatiquement.
 repli_groq:
   modeles: [openai/gpt-oss-120b, llama-3.3-70b-versatile, qwen/qwen3-32b]
+  # Recherche web gratuite (modèles « Compound » avec recherche intégrée)
+  recherche: [groq/compound-mini, groq/compound]
 
 # Pause entre deux appels (secondes) pour rester sous les limites gratuites
 pause_entre_appels: 6
@@ -62,6 +63,13 @@ sources:
   pages_liste:
     - url: https://www.iacr.org/jobs/
       motif: "/jobs/item/\\d+"
+    # EURAXESS (portail européen des offres de recherche)
+    - url: https://euraxess.ec.europa.eu/jobs/search?keywords=PhD%20IoT
+      motif: "/jobs/\\d+$"
+    - url: https://euraxess.ec.europa.eu/jobs/search?keywords=PhD%20machine%20learning%20privacy
+      motif: "/jobs/\\d+$"
+    - url: https://euraxess.ec.europa.eu/jobs/search?keywords=PhD%20wireless%20networks
+      motif: "/jobs/\\d+$"
 
 # 30 angles de recherche web qui tournent : 6 par jour, tout le cycle en 5 jours
 angles:

@@ -248,11 +248,13 @@ API_GROQ = "https://api.groq.com/openai/v1"
 class Groq:
     """Repli gratuit (API compatible OpenAI) quand Gemini est saturé.
 
-    Pas de recherche web. Les modèles de la config sont essayés dans l'ordre ;
-    si aucun n'existe plus, on prend les plus gros modèles de texte disponibles.
+    Les modèles de la config sont essayés dans l'ordre ; si aucun n'existe plus,
+    on prend les plus gros modèles de texte disponibles. La recherche web passe par
+    les modèles « Compound » de Groq (recherche intégrée, palier gratuit).
     """
 
-    def __init__(self, cle: str, modeles: list[str] | None = None, session=None):
+    def __init__(self, cle: str, modeles: list[str] | None = None, session=None,
+                 recherche: list[str] | None = None):
         if not cle:
             raise LLMError("Clé GROQ_API_KEY absente")
         self.cle = cle
@@ -260,7 +262,8 @@ class Groq:
         self.http = session or requests.Session()
         self._disponibles: list[str] | None = None
         self._epuises: set[str] = set()
-        self.recherche_ok = False
+        self.modeles_recherche = list(recherche or [])
+        self.recherche_ok = bool(self.modeles_recherche)
 
     def _entetes(self):
         return {"Authorization": f"Bearer {self.cle}", "Content-Type": "application/json"}
@@ -293,7 +296,9 @@ class Groq:
                 json_mode: bool = False, recherche: bool = False,
                 systeme: str | None = None) -> Reponse:
         if recherche:
-            raise RechercheIndisponible("Groq : pas de recherche web")
+            if not self.recherche_ok:
+                raise RechercheIndisponible("Groq : pas de recherche web")
+            return self._rechercher(prompt, systeme, tache)
         messages = []
         sys_txt = systeme or ""
         if json_mode:
@@ -341,6 +346,42 @@ class Groq:
                 break
         raise LLMError("Repli Groq sans réponse : " + ("; ".join(erreurs) or "aucun modèle"))
 
+    def _rechercher(self, prompt: str, systeme: str | None, tache: str) -> Reponse:
+        messages = ([{"role": "system", "content": systeme}] if systeme else []) + \
+                   [{"role": "user", "content": prompt}]
+        erreurs = []
+        for modele in [m for m in self.modeles_recherche if m not in self._epuises]:
+            try:
+                r = self.http.post(f"{API_GROQ}/chat/completions", headers=self._entetes(),
+                                   data=json.dumps({"model": modele, "messages": messages}), timeout=120)
+            except requests.RequestException as e:
+                erreurs.append(f"groq/{modele}: réseau ({type(e).__name__})")
+                continue
+            if r.status_code == 200:
+                try:
+                    msg = r.json()["choices"][0]["message"]
+                except (ValueError, KeyError, IndexError):
+                    msg = {}
+                texte = msg.get("content") or ""
+                sources = []
+                for outil in msg.get("executed_tools") or []:
+                    for res in ((outil.get("search_results") or {}).get("results") or []):
+                        if str(res.get("url", "")).startswith("http"):
+                            sources.append({"uri": res["url"], "titre": res.get("title", "")})
+                if texte.strip() or sources:
+                    log.info("[%s] recherche → groq/%s (%d source(s))", tache or "appel", modele, len(sources))
+                    return Reponse(texte, f"groq/{modele}", sources)
+                erreurs.append(f"groq/{modele}: réponse vide")
+                continue
+            message = _message(r)
+            erreurs.append(f"groq/{modele}: {r.status_code} {message[:120]}")
+            log.warning("[%s] groq/%s refusé (%s %s)", tache or "appel", modele, r.status_code, message[:100])
+            if r.status_code == 429 or r.status_code in (400, 403, 404):
+                self._epuises.add(modele)
+        if not [m for m in self.modeles_recherche if m not in self._epuises]:
+            self.recherche_ok = False
+        raise RechercheIndisponible("; ".join(erreurs) or "Groq : aucun modèle de recherche")
+
 
 class AvecRepli:
     """Essaie le modèle principal (Gemini), puis le repli (Groq) s'il échoue."""
@@ -349,13 +390,19 @@ class AvecRepli:
         self.principal = principal
         self.repli = repli
 
-    def __getattr__(self, nom):  # recherche_ok, disponibles… : ceux de Gemini
+    def __getattr__(self, nom):  # disponibles… : ceux de Gemini
         return getattr(self.principal, nom)
+
+    @property
+    def recherche_ok(self) -> bool:
+        return bool(self.principal.recherche_ok or getattr(self.repli, "recherche_ok", False))
 
     def generer(self, prompt: str, **kw) -> Reponse:
         try:
             return self.principal.generer(prompt, **kw)
         except RechercheIndisponible:
+            if kw.get("recherche") and getattr(self.repli, "recherche_ok", False):
+                return self.repli.generer(prompt, **kw)  # recherche web via Groq Compound
             raise
         except LLMError as e:
             log.warning("[%s] Gemini indisponible, repli sur Groq (%s)", kw.get("tache") or "appel", str(e)[:150])
@@ -375,4 +422,5 @@ def depuis_env(config: dict):
     if not cle_groq:
         return g
     g.attentes_surcharge, g.attente_max = [60], 60  # inutile d'attendre 8 min : le repli prend le relais
-    return AvecRepli(g, Groq(cle_groq, (config.get("repli_groq") or {}).get("modeles", [])))
+    rg = config.get("repli_groq") or {}
+    return AvecRepli(g, Groq(cle_groq, rg.get("modeles", []), recherche=rg.get("recherche", [])))
