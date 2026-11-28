@@ -346,14 +346,28 @@ class Groq:
                 break
         raise LLMError("Repli Groq sans réponse : " + ("; ".join(erreurs) or "aucun modèle"))
 
+    def candidats_recherche(self) -> list[str]:
+        """Modèles de recherche de la config, puis tout modèle « compound » visible."""
+        dispo = self.disponibles()
+        if not dispo:
+            return list(self.modeles_recherche)
+        if not getattr(self, "_liste_loguee", False):
+            self._liste_loguee = True
+            log.info("Modèles Groq visibles : %s", ", ".join(dispo)[:400])
+        liste = [m for m in self.modeles_recherche if m in dispo]
+        return liste + [m for m in dispo if "compound" in m and m not in liste]
+
     def _rechercher(self, prompt: str, systeme: str | None, tache: str) -> Reponse:
         messages = ([{"role": "system", "content": systeme}] if systeme else []) + \
                    [{"role": "user", "content": prompt}]
         erreurs = []
-        for modele in [m for m in self.modeles_recherche if m not in self._epuises]:
+        for modele in [m for m in self.candidats_recherche() if m not in self._epuises]:
+            corps = {"model": modele, "messages": messages}
+            if "compound" not in modele:  # gpt-oss : outil de recherche intégré de Groq
+                corps |= {"tools": [{"type": "browser_search"}], "tool_choice": "required"}
             try:
                 r = self.http.post(f"{API_GROQ}/chat/completions", headers=self._entetes(),
-                                   data=json.dumps({"model": modele, "messages": messages}), timeout=120)
+                                   data=json.dumps(corps), timeout=120)
             except requests.RequestException as e:
                 erreurs.append(f"groq/{modele}: réseau ({type(e).__name__})")
                 continue
@@ -378,7 +392,7 @@ class Groq:
             log.warning("[%s] groq/%s refusé (%s %s)", tache or "appel", modele, r.status_code, message[:100])
             if r.status_code == 429 or r.status_code in (400, 403, 404):
                 self._epuises.add(modele)
-        if not [m for m in self.modeles_recherche if m not in self._epuises]:
+        if not [m for m in self.candidats_recherche() if m not in self._epuises]:
             self.recherche_ok = False
         raise RechercheIndisponible("; ".join(erreurs) or "Groq : aucun modèle de recherche")
 

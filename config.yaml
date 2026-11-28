@@ -24,8 +24,8 @@ modeles:
 # les plus gros modèles disponibles sur Groq sont utilisés automatiquement.
 repli_groq:
   modeles: [openai/gpt-oss-120b, llama-3.3-70b-versatile, qwen/qwen3-32b]
-  # Recherche web gratuite (modèles « Compound » avec recherche intégrée)
-  recherche: [groq/compound-mini, groq/compound]
+  # Recherche web gratuite : modèles « Compound », sinon gpt-oss avec l'outil browser_search
+  recherche: [groq/compound-mini, groq/compound, openai/gpt-oss-120b, openai/gpt-oss-20b]
 
 # Pause entre deux appels (secondes) pour rester sous les limites gratuites
 pause_entre_appels: 6
