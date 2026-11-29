@@ -365,11 +365,21 @@ class Groq:
             corps = {"model": modele, "messages": messages}
             if "compound" not in modele:  # gpt-oss : outil de recherche intégré de Groq
                 corps |= {"tools": [{"type": "browser_search"}], "tool_choice": "required"}
-            try:
-                r = self.http.post(f"{API_GROQ}/chat/completions", headers=self._entetes(),
-                                   data=json.dumps(corps), timeout=120)
-            except requests.RequestException as e:
-                erreurs.append(f"groq/{modele}: réseau ({type(e).__name__})")
+            for essai in range(2):
+                try:
+                    r = self.http.post(f"{API_GROQ}/chat/completions", headers=self._entetes(),
+                                       data=json.dumps(corps), timeout=120)
+                except requests.RequestException as e:
+                    r = None
+                    erreurs.append(f"groq/{modele}: réseau ({type(e).__name__})")
+                    break
+                bas = _message(r).lower() if r.status_code == 429 else ""
+                if r.status_code == 429 and not essai and "per day" not in bas:
+                    # limite par minute (les résultats de recherche sont longs) : on patiente
+                    time.sleep(min(max(_retry_after(r), 20), 65))
+                    continue
+                break
+            if r is None:
                 continue
             if r.status_code == 200:
                 try:
