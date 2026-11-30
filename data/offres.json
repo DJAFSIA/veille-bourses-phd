@@ -1458,6 +1458,25 @@
   "titre": "PhD Scholarship in Data-Driven IoT Security"
  },
  {
+  "ajoute_le": "2026-11-30",
+  "contact": "Prof. Soroosh Tayebi Arasteh, stayebiarast@ukaachen.de",
+  "date_limite": "",
+  "domaine": "IA médicale, confidentialité différentielle, deep learning",
+  "etablissement": "RWTH Aachen University – Lab for AI in Medicine",
+  "financement": "4 759,39 € brut par mois pour une durée de 3 ans",
+  "id": "rwth-aachen-university-fully-funded-phd-in-differential-priv-2026",
+  "langue": "",
+  "lien": "https://ahmedxaldeeb.github.io/opportunities/rwth-aachen-dp-medical-phd-2027/",
+  "niveau": "Doctorat",
+  "pays": "Allemagne",
+  "pertinence": 4,
+  "region": "Europe",
+  "resume": "Cette thèse étudie l'impact de la confidentialité différentielle sur l'équité des modèles de fondation médicaux et développe de nouvelles méthodes d'ajustement. Ton master en informatique et ton intérêt pour la vie privée et l'IA sont très pertinents, malgré une spécialisation initiale en IoT.",
+  "source": "recherche",
+  "titre": "Fully Funded PhD in Differential Privacy for Medical Deep Learning – Reliable Medical AI @ RWTH Aachen (Germany)",
+  "verifie_le": "2026-11-30"
+ },
+ {
   "ajoute_le": "2026-11-15",
   "contact": "",
   "date_limite": "",
@@ -1677,6 +1696,25 @@
   "region": "Europe",
   "resume": "Thèse sur la gouvernance participative des données dans la transition énergétique, en lien direct avec ton projet de gouvernance des données. Point bloquant : l'offre exige de parler néerlandais et vise plutôt des profils design/HCI/sciences sociales, à confirmer avec la contact avant de postuler.",
   "titre": "PhD position Participatory Data Governance for a Just Energy Transition (FEDERATE, WP2)"
+ },
+ {
+  "ajoute_le": "2026-11-30",
+  "contact": "",
+  "date_limite": "",
+  "domaine": "IA et protection de la vie privée",
+  "etablissement": "TUM",
+  "financement": "4 759 – 6 765 € brut par mois pendant 3 ans",
+  "id": "tum-phd-position-in-privacy-preserving-and-reliable-2026",
+  "langue": "Anglais (excellent), Allemand (souhaité)",
+  "lien": "https://wissenschaftsstellen.de/stelle/tv-l-e13-phd-position-in-privacy-preserving-and-reliable-artificial-intelligence-46845",
+  "niveau": "Doctorat",
+  "pays": "Allemagne",
+  "pertinence": 5,
+  "region": "Europe",
+  "resume": "Ce doctorat porte sur le développement de modèles de deep learning préservant la confidentialité pour des applications médicales via la 'differential privacy'. Ton profil est excellent pour ce poste grâce à ton intérêt marqué pour la vie privée et ton master en informatique.",
+  "source": "recherche",
+  "titre": "PhD Position in Privacy-Preserving and Reliable Artificial Intelligence",
+  "verifie_le": "2026-11-30"
  },
  {
   "ajoute_le": "2026-11-16",
