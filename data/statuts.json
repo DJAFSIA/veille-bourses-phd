@@ -200,7 +200,9 @@
   "statut": "nouvelle"
  },
  "kit-kastel-pets-2026": {
-  "statut": "preparation"
+  "postule_le": "2026-12-02",
+  "relance_le": "2026-12-16",
+  "statut": "postule"
  },
  "kochi-tech-ssp-oct-2027": {
   "statut": "nouvelle"
@@ -415,7 +417,9 @@
   "statut": "nouvelle"
  },
  "tuwien-edge-ai-drones-2026": {
-  "statut": "nouvelle"
+  "postule_le": "2026-12-02",
+  "relance_le": "2026-12-16",
+  "statut": "postule"
  },
  "uef-data-ai-spatial-2026": {
   "statut": "nouvelle"
@@ -445,7 +449,9 @@
   "statut": "nouvelle"
  },
  "umanitoba-smart-digital-agri-2027": {
-  "statut": "nouvelle"
+  "postule_le": "2026-12-02",
+  "relance_le": "2026-12-16",
+  "statut": "postule"
  },
  "uni-lu-sedan-2026": {
   "statut": "nouvelle"
@@ -541,7 +547,9 @@
   "statut": "nouvelle"
  },
  "university-of-miami-funded-phds-in-multi-agent-ai-safety-2026": {
-  "statut": "nouvelle"
+  "postule_le": "2026-12-02",
+  "relance_le": "2026-12-16",
+  "statut": "postule"
  },
  "university-of-oslo-phd-research-fellow-in-knowledge-grounded-2026": {
   "statut": "nouvelle"
