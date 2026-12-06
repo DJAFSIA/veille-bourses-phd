@@ -240,6 +240,25 @@
   "titre": "EDIC – Programme doctoral en informatique et communications (admission 2027)"
  },
  {
+  "ajoute_le": "2026-12-06",
+  "contact": "Dr Rehmat Ullah, Dr Husnain Sherazi, Dr Ahmed MA Sayed (doctoral.awards@ncl.ac.uk)",
+  "date_limite": "",
+  "domaine": "Edge AI et systèmes distribués",
+  "etablissement": "EPSRC National Edge AI Hub",
+  "financement": "Frais de scolarité couverts à 100% et 20 780 £ par an",
+  "id": "epsrc-national-edge-ai-hub-fully-funded-phd-studentship-in-c-2026",
+  "langue": "",
+  "lien": "https://www.linkedin.com/posts/zambia-youth-in-technology-network-youintech_fully-funded-phd-studentship-in-computer-activity-7419090504719515650-uZg9",
+  "niveau": "Doctorat",
+  "pays": "Royaume-Uni",
+  "pertinence": 5,
+  "region": "Europe",
+  "resume": "Cette thèse porte sur la conception et le déploiement de systèmes d'IA efficaces, sécurisés et distribués à la bordure (Edge AI) avec un accent sur l'apprentissage fédéré. Ton profil en informatique, orienté IoT, edge computing et systèmes distribués, s'aligne parfaitement avec les exigences de ce sujet financé.",
+  "source": "recherche",
+  "titre": "Fully Funded PhD Studentship in Computer Science – Edge AI",
+  "verifie_le": "2026-12-06"
+ },
+ {
   "ajoute_le": "2026-10-23",
   "contact": "Offre relayée par Damien Wohwe Sambo",
   "domaine": "Informatique",
@@ -1211,6 +1230,25 @@
   "source": "recherche",
   "titre": "Fully Funded MBZUAI Scholarships 2027 in UAE | Master's & PhD in AI",
   "verifie_le": "2026-12-03"
+ },
+ {
+  "ajoute_le": "2026-12-06",
+  "contact": "Rui Tan, tanrui@ntu.edu.sg",
+  "date_limite": "",
+  "domaine": "IoT et systèmes IA périphériques",
+  "etablissement": "Nanyang Technological University (NTU)",
+  "financement": "entièrement financé pendant 4 ans",
+  "id": "nanyang-technological-university-ntu-phd-student-in-edge-ai-2026",
+  "langue": "",
+  "lien": "https://www3.ntu.edu.sg/home/tanrui/phd.html",
+  "niveau": "Doctorat",
+  "pays": "Singapour",
+  "pertinence": 5,
+  "region": "Asie",
+  "resume": "Cette offre propose un doctorat de quatre ans axé sur les aspects systèmes de l'intelligence artificielle en périphérie (Edge AI). Ta publication en premier auteur sur l'IoT et l'ESP32 est un atout majeur car le recruteur recherche spécifiquement des profils ayant de l'expérience en recherche système.",
+  "source": "recherche",
+  "titre": "PhD Student in edge AI systems",
+  "verifie_le": "2026-12-06"
  },
  {
   "ajoute_le": "2026-12-02",
