@@ -2280,6 +2280,25 @@
   "verifie_le": "2026-11-29"
  },
  {
+  "ajoute_le": "2026-12-09",
+  "contact": "",
+  "date_limite": "2027-01-15",
+  "domaine": "Apprentissage fédéré et sécurité IA",
+  "etablissement": "University of Manchester",
+  "financement": "Frais de scolarité, allocation annuelle de 21 805 £ et jusqu'à 2 500 £ par an pour la recherche pendant 3,5 ans",
+  "id": "university-of-manchester-phd-in-privacy-compatible-federated-2026",
+  "langue": "",
+  "lien": "https://phdhunter.org/opportunities/phd-in-privacy-compatible-federated-learning-security-19924",
+  "niveau": "Doctorat",
+  "pays": "United Kingdom",
+  "pertinence": 5,
+  "region": "Europe",
+  "resume": "Ce projet de doctorat porte sur la sécurité de l'apprentissage fédéré respectueux de la vie privée, les défenses contre les attaques par porte dérobée et les modèles de fondation. Ton master en informatique ainsi que tes compétences et intérêts en IA, vie privée et cybersécurité correspondent parfaitement à cette offre ouverte aux candidats internationaux.",
+  "source": "recherche",
+  "titre": "PhD in Privacy-Compatible Federated Learning Security",
+  "verifie_le": "2026-12-09"
+ },
+ {
   "ajoute_le": "2026-11-29",
   "contact": "Guy Zyskind, guyzyskind@miami.edu",
   "date_limite": "",
