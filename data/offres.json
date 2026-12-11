@@ -1049,6 +1049,25 @@
   "titre": "Doctoral student in probabilistic machine learning for fluid mechanics (PA-2026-3646)"
  },
  {
+  "ajoute_le": "2026-12-11",
+  "contact": "Andrea Nascetti, nascetti@kth.se",
+  "date_limite": "2026-12-24",
+  "domaine": "Intelligence artificielle et données multi-capteurs",
+  "etablissement": "KTH Royal Institute of Technology",
+  "financement": "Salaire mensuel selon l'accord salarial des doctorants de KTH (jusqu'à 2 ans pour un licentiate degree)",
+  "id": "kth-royal-institute-of-technology-doctoral-student-licentiat-2026",
+  "langue": "Anglais (niveau équivalent à English B/6 requis)",
+  "lien": "https://kth.varbi.com/en/what:job/jobID:992477/",
+  "niveau": "Doctorat",
+  "pays": "Suède",
+  "pertinence": 4,
+  "region": "Europe",
+  "resume": "Ce projet de doctorat (licentiate) vise à développer des méthodes basées sur l'IA et des capteurs multi-modaux (LiDAR, caméras) pour l'inspection automatisée des infrastructures ferroviaires. Tes compétences en informatique, traitement de données et IA s'alignent très bien avec les besoins, mais l'exigence d'un certificat d'anglais obligatoire constitue un point de blocage immédiat.",
+  "source": "varbi:kth",
+  "titre": "Doctoral student (licentiate) in AI and Multi-Sensor Railway Monitoring",
+  "verifie_le": "2026-12-11"
+ },
+ {
   "ajoute_le": "2026-10-23",
   "contact": "Prof. Pieter Bonte · pieter.bonte@kuleuven.be",
   "date_limite": "2026-10-30",
@@ -2580,6 +2599,25 @@
   "source": "varbi:uu",
   "titre": "PhD position in Electrical Engineering with Specialization in Signal Processing",
   "verifie_le": "2026-11-23"
+ },
+ {
+  "ajoute_le": "2026-12-11",
+  "contact": "Valeria Castellucci, valeria.castellucci@uu.se",
+  "date_limite": "2027-01-22",
+  "domaine": "Systèmes énergétiques et transports électrifiés",
+  "etablissement": "Uppsala University",
+  "financement": "Contrat à durée déterminée de 48 mois à temps plein",
+  "id": "uppsala-university-phd-student-in-integrated-energy-systems-2026",
+  "langue": "Anglais (connaissance du suédois appréciée)",
+  "lien": "https://uu.varbi.com/en/what:job/jobID:999260/",
+  "niveau": "Doctorat",
+  "pays": "Suède",
+  "pertinence": 3,
+  "region": "Europe",
+  "resume": "Ce doctorat porte sur la modélisation et l'optimisation des systèmes d'énergie intégrés pour les flottes de transports électriques et leur interaction avec le réseau électrique. Ton expérience en programmation Python et en analyse de données s'aligne bien avec les compétences souhaitées, mais le sujet exige idéalement un diplôme en génie électrique ou systèmes énergétiques.",
+  "source": "varbi:uu",
+  "titre": "PhD student in integrated energy systems for electrified transport",
+  "verifie_le": "2026-12-11"
  },
  {
   "ajoute_le": "2026-11-07",
