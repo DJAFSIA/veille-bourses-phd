@@ -467,6 +467,25 @@
   "titre": "Research Assistant / PhD position – Embedded Software Design for Heterogeneous AI Platforms (Job-ID 3033/26)"
  },
  {
+  "ajoute_le": "2026-12-16",
+  "contact": "Albert BANCHS",
+  "date_limite": "2027-01-14",
+  "domaine": "Apprentissage profond pour réseaux 5G/6G et Edge Intelligence",
+  "etablissement": "IMDEA Networks",
+  "financement": "Contrat à plein temps avec un salaire compétitif",
+  "id": "imdea-networks-phd-position-in-deep-learning-for-2026",
+  "langue": "Anglais (niveau C1 ou équivalent)",
+  "lien": "https://networks.imdea.org/job/phd-position-in-deep-learning-for-5g-6g-network-optimization-and-edge-intelligence/",
+  "niveau": "Doctorat",
+  "pays": "Espagne",
+  "pertinence": 5,
+  "region": "Europe",
+  "resume": "La thèse porte sur l'utilisation du deep learning pour l'optimisation des réseaux 5G/6G et le déploiement d'IA sur des dispositifs contraints comme l'ESP32. Ton profil correspond parfaitement grâce à ton master et ton expérience spécifique avec l'ESP32 et les systèmes IoT.",
+  "source": "recherche",
+  "titre": "PhD Position in Deep Learning for 5G/6G Network Optimization and Edge Intelligence",
+  "verifie_le": "2026-12-16"
+ },
+ {
   "ajoute_le": "2026-11-08",
   "contact": "Prof. Jeroen Famaey – Jeroen.famaey@imec.be",
   "date_limite": "",
