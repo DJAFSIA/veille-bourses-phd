@@ -913,6 +913,25 @@
   "titre": "PhD at INSAIT – Information Security & Cryptography / Secure and Trustworthy AI (admission continue)"
  },
  {
+  "ajoute_le": "2026-12-16",
+  "contact": "Dr Saeed Afshar",
+  "date_limite": "",
+  "domaine": "Cybersécurité, edge computing et ingénierie neuromorphique",
+  "etablissement": "International Centre for Neuromorphic Systems (ICNS), Western Sydney University",
+  "financement": "30 000 AUD par an pendant jusqu'à 3 ans",
+  "id": "international-centre-for-neuromorphic-systems-icns-neuromorp-2026",
+  "langue": "",
+  "lien": "https://www.westernsydney.edu.au/icns/research-projects/open-phd-projects/neuromorphic-cyber-security-at-the-edge",
+  "niveau": "Doctorat",
+  "pays": "Australie",
+  "pertinence": 4,
+  "region": "Autre",
+  "resume": "Ce doctorat porte sur la conception et l'implémentation sur FPGA d'architectures de réseaux de neurones neuromorphiques pour détecter les anomalies et sécuriser les appareils edge. Ce projet correspond parfaitement à tes intérêts en cybersécurité et edge computing, mais il requiert une expérience de recherche démontrée en ingénierie neuromorphique.",
+  "source": "recherche",
+  "titre": "Neuromorphic Cyber Security at the Edge",
+  "verifie_le": "2026-12-16"
+ },
+ {
   "ajoute_le": "2026-11-12",
   "contact": "phd.admissions@ista.ac.at",
   "date_limite": "2027-01-08",
@@ -1346,6 +1365,25 @@
   "verifie_le": "2026-12-02"
  },
  {
+  "ajoute_le": "2026-12-16",
+  "contact": "hub@edgeaihub.co.uk",
+  "date_limite": "",
+  "domaine": "IA et Edge Computing",
+  "etablissement": "National Edge Artificial Intelligence Hub",
+  "financement": "à vérifier",
+  "id": "national-edge-artificial-intelligence-hub-phd-in-edge-and-cl-2026",
+  "langue": "",
+  "lien": "https://edgeaihub.co.uk/phd-in-edge-ai/",
+  "niveau": "Doctorat",
+  "pays": "Royaume-Uni",
+  "pertinence": 5,
+  "region": "Europe",
+  "resume": "Ce programme de doctorat porte sur le continuum Cloud-Edge-IoT, l'optimisation de l'IA sur dispositifs contraints et la cybersécurité des systèmes distribués. Ton Master en informatique et ta publication sur le BLE et l'ESP32 s'alignent parfaitement avec ces thématiques, mais les financements indiqués dépendent de bourses externes à solliciter.",
+  "source": "recherche",
+  "titre": "PhD in Edge and Cloud AI",
+  "verifie_le": "2026-12-16"
+ },
+ {
   "ajoute_le": "2026-10-24",
   "contact": "Dr. Chadi Sayde – csayde@ncsu.edu",
   "date_limite": "",
@@ -1707,6 +1745,25 @@
   "titre": "Hardware Security in Artificial Intelligence Integrated IoT (AIoT) – EEECS27/CnGu2"
  },
  {
+  "ajoute_le": "2026-12-16",
+  "contact": "Raja Jurdak, r.jurdak@qut.edu.au",
+  "date_limite": "",
+  "domaine": "IoT et systèmes distribués",
+  "etablissement": "QUT",
+  "financement": "à vérifier",
+  "id": "qut-phd-scholarship-opportunity-in-trusted-iot-2026",
+  "langue": "",
+  "lien": "https://www.linkedin.com/posts/rjurdak_phd-scholarship-trustednetworks-activity-7476065506345656322-vQzk",
+  "niveau": "Doctorat",
+  "pays": "",
+  "pertinence": 5,
+  "region": "Autre",
+  "resume": "Cette offre de doctorat porte sur les réseaux IoT de confiance appliqués à la gestion de l'eau. Ton profil correspond parfaitement au sujet grâce à tes travaux de recherche et publications préalables en IoT et systèmes distribués.",
+  "source": "recherche",
+  "titre": "PhD scholarship opportunity in trusted IoT networks for water management",
+  "verifie_le": "2026-12-16"
+ },
+ {
   "ajoute_le": "2026-10-26",
   "contact": "Dr Hai Dong – hai.dong@rmit.edu.au",
   "date_limite": "",
@@ -2055,6 +2112,25 @@
   "region": "Europe",
   "resume": "Thèse sur l'IA en périphérie (edge) pour des flottes de drones, début prévu le 1er janvier 2027 ; candidature par un seul PDF envoyé par email (lettre de recherche, CV, résumé du mémoire, diplômes). Très proche de ton profil réseaux/IoT (FragCast) ; date limite non publiée et annonce officielle TU Wien à vérifier — écrire vite au contact.",
   "titre": "PhD Position in Edge AI for Drones (Distributed Systems Group)"
+ },
+ {
+  "ajoute_le": "2026-12-16",
+  "contact": "Dr Anna Maria Mandalari, a.mandalari@ucl.ac.uk",
+  "date_limite": "",
+  "domaine": "IoT, Edge computing, Sécurité, Vie privée",
+  "etablissement": "UCL Electronic and Electrical Engineering",
+  "financement": "21 237 £/an et frais de scolarité pendant 4 ans",
+  "id": "ucl-electronic-and-electrical-engineering-4-year-funded-phd-2026",
+  "langue": "",
+  "lien": "https://www.linkedin.com/posts/ucl-electronic-and-electrical-engineering_phdopportunity-iot-edgecomputing-activity-7221806991382392832-V-kg",
+  "niveau": "Doctorat",
+  "pays": "Royaume-Uni",
+  "pertinence": 5,
+  "region": "Europe",
+  "resume": "Cette thèse de doctorat de 4 ans à UCL porte sur la sécurité, la confidentialité, l'IA et l'edge computing appliqués aux objets connectés (IoT). Ton Master en informatique et ton expertise sur le BLE et l'IoT contraint correspondent parfaitement aux exigences de ce projet.",
+  "source": "recherche",
+  "titre": "4-Year Funded PhD Scholarship in IoT, Edge Devices, Security & Privacy at UCL",
+  "verifie_le": "2026-12-16"
  },
  {
   "ajoute_le": "2026-10-23",
