@@ -176,6 +176,25 @@
   "titre": "Max Planck doctoral positions in computer and information science"
  },
  {
+  "ajoute_le": "2026-12-21",
+  "contact": "Xingliang Yuan (xingliang.yuan@unimelb.edu.au)",
+  "date_limite": "",
+  "domaine": "Cybersécurité, IoT, Edge Computing, Énergie",
+  "etablissement": "CSIRO (Australia's National Science Agency) / University of Melbourne",
+  "financement": "49 500 AUD par an pendant 4 ans",
+  "id": "csiro-australia-s-national-science-agency-university-of-melb-2026",
+  "langue": "Anglais",
+  "lien": "https://opportunita.org/opportunities/csiro-industry-phd-scholarship-resilient-cloud-edge-energy-management-system-architectures-foundational-methodologies-for-cyber-resilient-learning-and-privacy-preserving-analytics-for-distributed-en/",
+  "niveau": "Doctorat",
+  "pays": "Australie",
+  "pertinence": 5,
+  "region": "Autre",
+  "resume": "Cette thèse vise à sécuriser les systèmes de gestion d'énergie décentralisés en utilisant des algorithmes de détection de cyber-attaques et l'apprentissage automatique préservant la vie privée. Ton profil en IoT contraint et tes intérêts pour la cybersécurité et la protection des données s'alignent parfaitement avec les compétences techniques en Python et ML recherchées.",
+  "source": "recherche",
+  "titre": "CSIRO Industry PhD Scholarship: Resilient cloud-edge energy management system architectures: Foundational methodologies for cyber-resilient learning and privacy-preserving analytics for distributed energy markets",
+  "verifie_le": "2026-12-21"
+ },
+ {
   "ajoute_le": "2026-12-07",
   "contact": "Assoc. Prof. Dr Wong Wei Kitt, weikitt.w@curtin.edu.my",
   "date_limite": "",
@@ -2584,6 +2603,25 @@
   "verifie_le": "2026-12-03"
  },
  {
+  "ajoute_le": "2026-12-21",
+  "contact": "Dr. Song Han, song.han@uconn.edu",
+  "date_limite": "2027-01-01",
+  "domaine": "Internet des objets industriel et systèmes cyber-physiques",
+  "etablissement": "University of Connecticut",
+  "financement": "assistanat de recherche ou d'enseignement et dispense de frais de scolarité",
+  "id": "university-of-connecticut-phd-students-to-join-the-cyber-phy-2026",
+  "langue": "Anglais (fortes compétences écrites et orales)",
+  "lien": "https://cps.cse.uconn.edu/openings/",
+  "niveau": "Doctorat",
+  "pays": "États-Unis",
+  "pertinence": 5,
+  "region": "Amérique",
+  "resume": "Ces postes de doctorat portent sur la conception de systèmes IoT industriels, les réseaux sans fil et la protection de la vie privée dans les transports intelligents. Ton profil est excellent car tu as déjà publié sur l'IoT contraint et le BLE, mais l'absence de tests d'anglais pourrait freiner ton admission formelle.",
+  "source": "recherche",
+  "titre": "PhD students to join the Cyber-Physical Systems (CPS) Lab",
+  "verifie_le": "2026-12-21"
+ },
+ {
   "ajoute_le": "2026-12-10",
   "contact": "Patricia Nitzke (nitzke[at]cs[dot]uni-goettingen[dot]de)",
   "date_limite": "2026-12-16",
@@ -2977,6 +3015,25 @@
   "region": "Europe",
   "resume": "Thèse financée à Lugano sur la cryptographie appliquée : stockage chiffré dans le cloud, gestion des clés et protection des données, début idéal début–mi 2027. Bon lien avec la gouvernance et la protection des données, mais profil crypto/maths attendu ; date limite non publiée (à vérifier), candidature par email avec CV et relevés de notes.",
   "titre": "PhD student in Applied Cryptography (stockage cloud chiffré, gestion de clés, vie privée)"
+ },
+ {
+  "ajoute_le": "2026-12-21",
+  "contact": "ferdous.pervej@usu.edu",
+  "date_limite": "",
+  "domaine": "Apprentissage automatique distribué et réseaux sans fil",
+  "etablissement": "Utah State University",
+  "financement": "entièrement financé, durée non précisée",
+  "id": "utah-state-university-openings-wireless-networking-and-machi-2026",
+  "langue": "",
+  "lien": "https://engineering.usu.edu/ece/research/labs/winml/openings",
+  "niveau": "Doctorat",
+  "pays": "États-Unis",
+  "pertinence": 5,
+  "region": "Amérique",
+  "resume": "Cette thèse porte sur le développement d'algorithmes d'apprentissage automatique distribué et la protection de la vie privée dans les réseaux sans fil. Ton profil est excellent car tes recherches sur l'IoT et tes intérêts pour la cybersécurité et les systèmes distribués s'alignent parfaitement avec ce poste.",
+  "source": "recherche",
+  "titre": "Openings | Wireless Networking and Machine Learning (WiN-ML)",
+  "verifie_le": "2026-12-21"
  },
  {
   "ajoute_le": "2026-10-25",
