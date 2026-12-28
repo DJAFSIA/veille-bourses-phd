@@ -2774,6 +2774,25 @@
   "verifie_le": "2026-12-24"
  },
  {
+  "ajoute_le": "2026-12-28",
+  "contact": "Jeroen Famaey",
+  "date_limite": "",
+  "domaine": "IA edge et communications sans fil",
+  "etablissement": "University of Antwerp",
+  "financement": "3 ans",
+  "id": "university-of-antwerp-phd-researcher-for-msca-doctoral-netwo-2026",
+  "langue": "Anglais",
+  "lien": "https://scholarlink.ai/position/phd-researcher-for-msca-doctoral-network-on-over-the-air-computing-for-edge-ai-9fb40g",
+  "niveau": "Doctorat",
+  "pays": "Belgique",
+  "pertinence": 5,
+  "region": "Europe",
+  "resume": "Cette thèse porte sur la conception d'algorithmes et de protocoles de calcul intégrés au réseau (over-the-air computing) pour des applications d'IA à la périphérie (Edge AI). Ton profil en informatique et tes compétences en IoT et réseaux sans fil correspondent parfaitement au sujet, bien que tu me devras vérifier l'éligibilité aux règles de mobilité MSCA et ton niveau d'anglais.",
+  "source": "recherche",
+  "titre": "PhD Researcher for MSCA Doctoral Network on Over-the-Air Computing for Edge AI",
+  "verifie_le": "2026-12-28"
+ },
+ {
   "ajoute_le": "2026-12-26",
   "contact": "Professor Krunz (krunz@arizona.edu)",
   "date_limite": "",
